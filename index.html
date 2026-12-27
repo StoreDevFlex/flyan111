@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FL | Script & Dijital Çözümler</title>
-    <!-- Tailwind CSS -->
+    <title>FL | Dijital Mağaza</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -22,7 +20,7 @@
                     colors: {
                         obsidian: '#050505',
                         charcoal: '#0d0d10',
-                        accent: '#ff2a4d', // Keskin neon kırmızı vurgu
+                        accent: '#ff2a4d',
                     }
                 }
             }
@@ -36,7 +34,6 @@
             overflow-x: hidden;
         }
 
-        /* Kar yağışı canvas arka planı */
         #snowCanvas {
             position: fixed;
             top: 0;
@@ -47,7 +44,6 @@
             pointer-events: none;
         }
 
-        /* Glassmorphism Kart Efektleri */
         .glass-card {
             background: rgba(13, 13, 16, 0.72);
             backdrop-filter: blur(14px);
@@ -62,7 +58,6 @@
             transform: translateY(-3px);
         }
 
-        /* Aktif Kategori Sekmesi */
         .tab-btn.active {
             background-color: #ff2a4d;
             color: #ffffff;
@@ -70,7 +65,6 @@
             box-shadow: 0 0 20px rgba(255, 42, 77, 0.35);
         }
 
-        /* İnce arka plan parlaması */
         .hero-glow {
             position: absolute;
             top: -120px;
@@ -84,81 +78,76 @@
             pointer-events: none;
         }
 
-        /* Özel Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #050505;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #ff2a4d;
-        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff2a4d; }
 
-        /* FL PREMIUM Rainbow Parlama Animasyonu */
-        @keyframes rainbowShift {
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        @keyframes loadingProgress4s { from { width: 0%; } to { width: 100%; } }
+        .progress-bar-4s { animation: loadingProgress4s 4s linear forwards; }
+
+        @keyframes loadingProgress6s { from { width: 0%; } to { width: 100%; } }
+        .progress-bar-6s { animation: loadingProgress6s 6s linear forwards; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in { animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        @keyframes rainbowFlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-
-        .fl-rainbow-text {
-            background: linear-gradient(90deg, #ff2a4d, #ff9a00, #ffee00, #00f5a0, #00d9f5, #9d4edd, #ff2a4d);
-            background-size: 300% 300%;
+        .fl-plus-rainbow {
+            background: linear-gradient(90deg, #ff2a4d, #ff8c00, #ffd700, #00e676, #00b0ff, #a855f7, #ff2a4d);
+            background-size: 250% 250%;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: rainbowShift 4s ease infinite;
-            filter: drop-shadow(0 0 8px rgba(255, 42, 77, 0.35));
-        }
-
-        .fl-rainbow-badge {
-            position: relative;
-            background: linear-gradient(90deg, #ff2a4d, #ff9a00, #ffee00, #00f5a0, #00d9f5, #9d4edd, #ff2a4d);
-            background-size: 300% 300%;
-            animation: rainbowShift 3.5s linear infinite;
-            box-shadow: 0 0 12px rgba(0, 217, 245, 0.35), 0 0 18px rgba(255, 42, 77, 0.35);
-        }
-
-        /* Bakiye Yükle 5 Saniyelik İlerleme Çubuğu Animasyonu */
-        @keyframes loadingProgress5s {
-            from { width: 0%; }
-            to { width: 100%; }
-        }
-        .progress-bar-5s {
-            animation: loadingProgress5s 5s linear forwards;
+            animation: rainbowFlow 3.5s ease infinite;
+            filter: drop-shadow(0 0 6px rgba(255, 42, 77, 0.35));
         }
     </style>
 </head>
 <body class="antialiased selection:bg-accent selection:text-white">
 
-    <!-- Arka Plan Kar Yağışı Animasyonu -->
     <canvas id="snowCanvas"></canvas>
-
-    <!-- Üst Parlama Efekti -->
     <div class="hero-glow"></div>
 
-    <!-- Sticky Header / Navigasyon -->
+    <!-- F12 / Sağ Tık Uyarı Toast -->
+    <div id="guardToast" class="fixed bottom-5 right-5 z-[70] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0d0d10]/95 border border-accent/50 text-xs font-semibold text-white shadow-[0_12px_35px_rgba(255,42,77,0.28)] backdrop-blur-xl">
+        <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+        <span id="guardToastText">İnceleme ve kopyalama işlemleri bu sayfada devre dışı bırakıldı.</span>
+    </div>
+
+    <!-- DevTools Açık Uyarı Overlay -->
+    <div id="devtoolsOverlay" class="fixed inset-0 z-[65] hidden items-center justify-center p-5 bg-[#050505]/95 backdrop-blur-xl">
+        <div class="max-w-md w-full rounded-2xl border border-accent/40 bg-[#0d0d10] p-7 text-center shadow-[0_25px_70px_rgba(255,42,77,0.25)]">
+            <span class="text-accent font-semibold text-[11px] uppercase tracking-[0.2em]">FL Güvenlik</span>
+            <h3 class="font-display font-extrabold text-2xl text-white mt-2">Geliştirici Araçları Algılandı</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 mt-2.5 leading-relaxed">
+                Bakiye bütünlüğü ve sayfa koruması nedeniyle DevTools açıkken işlem yapılamaz. Devam etmek için paneli kapatın.
+            </p>
+        </div>
+    </div>
+
     <header class="sticky top-0 z-50 border-b border-white/5 bg-[#050505]/85 backdrop-blur-xl w-full">
         <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 h-16 gap-3">
-            <!-- Sol: Özel Minimalist FL SVG Logo + Başlık -->
             <a href="#ana-sayfa" class="flex items-center gap-2.5 shrink-0 group">
                 <div class="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center">
                     <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible drop-shadow-[0_0_10px_rgba(255,42,77,0.5)] transition-transform duration-300 group-hover:scale-105" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Dış Geometrik Çerçeve -->
                         <path d="M50 4L94 28V72L50 96L6 72V28L50 4Z" stroke="url(#metalGrad)" stroke-width="3" fill="#0d0d10"/>
-                        <!-- F Harfi (Keskin Hatlı) -->
                         <path d="M27 32H55L50 41H37V48H48L44 56H37V70H27V32Z" fill="#ffffff"/>
-                        <!-- L Harfi (Neon Kırmızı Vurgulu) -->
                         <path d="M53 50H63V61H75L71 70H53V50Z" fill="#ff2a4d"/>
-                        <!-- Minimalist & Modern Yılbaşı Şapkası (Header Logo) -->
                         <g transform="translate(8, 2) rotate(-22, 32, 32)">
                             <path d="M16 32 L30 9 C32 6, 39 7, 43 13 L45 18 C39 14, 34 15, 32 19 L46 32 Z" fill="url(#hatGradNav)" filter="drop-shadow(0px 2px 6px rgba(255,42,77,0.45))"/>
-                            <path d="M30 9 C38 8, 45 13, 47 22 L42 23 C41 17, 36 14, 31 15 Z" fill="#b3122d"/>
+                            <path d="M30 9 C38 8, 45 13, 47 22 L42 23 C41 17, 36 14, 31 15 Z" fill="#880e24"/>
                             <rect x="13" y="29" width="36" height="6.5" rx="3.25" fill="#f4f4f5"/>
                             <circle cx="47.5" cy="23.5" r="4.2" fill="#f4f4f5"/>
                         </g>
@@ -175,59 +164,71 @@
                         </defs>
                     </svg>
                 </div>
-                <div class="flex flex-col leading-none shrink-0">
-                    <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white">FL</span>
-                    <span class="text-[10px] font-medium text-zinc-400 tracking-wider uppercase whitespace-nowrap">Script Store</span>
-            <!-- Sağ: Aktif Kullanıcı Profili + Bakiye Yükle + Hızlı '+' Butonu + Yardım (Mobil & Masaüstü) -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <div id="userPanel" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                    <button type="button" id="openTopUpBtn" class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-xs sm:text-sm px-2.5 sm:px-3.5 py-1.5 rounded-lg font-semibold tracking-wide bg-emerald-500/90 hover:bg-emerald-400 text-black transition-all duration-300 shadow-[0_0_15px_rgba(16,185,129,0.3)] cursor-pointer">
-                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3"/>
-                        </svg>
-                        <span class="hidden sm:inline">Bakiye Yükle</span>
-                        <span class="sm:hidden">Bakiye</span>
-                    </button>
-
-                    <!-- Kullanıcı Profil Chipi (Yeşil Dot + Kullanıcı Adı + FL PREMIUM Rainbow + Bakiye + '+' Butonu) -->
-                    <div class="flex items-center gap-1.5 sm:gap-2 pl-2 pr-1 sm:pl-2.5 sm:pr-1.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] sm:text-xs font-semibold text-white whitespace-nowrap shrink-0">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
-                        <span id="loggedInUsername" class="max-w-[70px] sm:max-w-[130px] truncate fl-rainbow-text font-extrabold">FL_Member</span>
-                        <span class="hidden sm:inline-flex fl-rainbow-badge text-[9px] font-extrabold text-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0">
-                            FL PREMIUM
-                        </span>
-                        <span class="text-zinc-600">|</span>
-                        <span id="userBalanceText" class="text-emerald-400 font-bold tabular-nums">200 TL</span>
-                        <button type="button" id="quickAddBalanceBtn" aria-label="Hızlı Bakiye Ekle" title="Bakiye Ekle (+)"
-                            class="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-emerald-500/20 hover:bg-emerald-400 text-emerald-300 hover:text-black border border-emerald-400/30 flex items-center justify-center font-extrabold text-xs sm:text-sm leading-none transition-all duration-200 cursor-pointer shrink-0">
-                            +
-                        </button>
-                    </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-extrabold text-base sm:text-lg tracking-wider text-white">FL</span>
+                    <span class="text-[9px] sm:text-[10px] font-medium tracking-[0.2em] text-zinc-400 uppercase mt-0.5">Dijital Mağaza</span>
                 </div>
+            </a>
 
-                <!-- Yardım Butonu (Mobil ve Masaüstünde Her Zaman Görünür) -->
-                <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" aria-label="Yardım (Discord)"
-                    class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide bg-[#5865F2]/20 hover:bg-[#5865F2] text-indigo-200 hover:text-white border border-[#5865F2]/40 transition-all duration-300">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+                <a href="#ana-sayfa" class="hover:text-white transition-colors">Ana Sayfa</a>
+                <a href="#kategoriler" class="hover:text-white transition-colors">Brawl Stars</a>
+                <a href="#topluluk" class="hover:text-white transition-colors">Topluluk</a>
+            </nav>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Bildirimler Butonu -->
+                <button type="button" id="openNotifBtn" aria-label="Bildirimler" class="relative p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 hover:text-white transition-all cursor-pointer shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+                    </svg>
+                    <span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-accent text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                </button>
+
+                <!-- Yardım Butonu (Discord) -->
+                <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" aria-label="Yardım" class="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 rounded-lg font-semibold bg-[#5865F2]/20 hover:bg-[#5865F2] text-indigo-200 hover:text-white border border-[#5865F2]/40 transition-all duration-300">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
                     </svg>
                     <span>Yardım</span>
                 </a>
 
-                <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" class="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3.5 py-1.5 rounded-lg text-sm font-semibold tracking-wide bg-white/5 hover:bg-accent text-white border border-white/10 hover:border-accent transition-all duration-300">
-                    <span>Sunucuya Katıl</span>
-                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                </a>
+                <div id="userPanel" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <div class="flex items-center gap-2 pl-1.5 pr-2.5 sm:pr-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold text-white whitespace-nowrap shrink-0">
+                        <div class="relative w-6 h-6 rounded-full bg-[#0d0d10] border border-accent/50 flex items-center justify-center shrink-0 shadow-[0_0_8px_rgba(255,42,77,0.35)]">
+                            <svg viewBox="0 0 100 100" class="w-5 h-5 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M27 32H55L50 41H37V48H48L44 56H37V70H27V32Z" fill="#ffffff"/>
+                                <path d="M53 50H63V61H75L71 70H53V50Z" fill="#ff2a4d"/>
+                                <g transform="translate(8, 0) rotate(-22, 32, 32)">
+                                    <path d="M16 32 L30 9 C32 6, 39 7, 43 13 L45 18 C39 14, 34 15, 32 19 L46 32 Z" fill="url(#hatGradAvatar)"/>
+                                    <path d="M30 9 C38 8, 45 13, 47 22 L42 23 C41 17, 36 14, 31 15 Z" fill="#880e24"/>
+                                    <rect x="13" y="29" width="36" height="6.5" rx="3.25" fill="#f4f4f5"/>
+                                    <circle cx="47.5" cy="23.5" r="4.2" fill="#f4f4f5"/>
+                                </g>
+                                <defs>
+                                    <linearGradient id="hatGradAvatar" x1="16" y1="9" x2="46" y2="32" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#ff2a4d"/>
+                                        <stop offset="1" stop-color="#880e24"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-[#0d0d10]"></span>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span id="loggedInUsername" class="max-w-[72px] sm:max-w-[120px] truncate text-xs font-semibold text-white">FL_Member</span>
+                            <div class="flex items-center gap-1.5 mt-0.5">
+                                <span class="fl-plus-rainbow font-display font-extrabold text-[9px] tracking-[0.14em] uppercase">FL +</span>
+                                <span id="headerBalanceText" class="text-[10px] font-bold text-emerald-400 tabular-nums">1000 TL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Ana İçerik Alanı -->
     <main class="relative z-10">
-
-        <!-- Hero Bölümü -->
-        <section id="ana-sayfa" class="pt-20 pb-24 sm:pt-28 sm:pb-32 px-5 sm:px-8 max-w-7xl mx-auto text-center">
-            <!-- Büyük FL Emblem -->
+        <section id="ana-sayfa" class="pt-20 pb-20 sm:pt-28 sm:pb-28 px-5 sm:px-8 max-w-7xl mx-auto text-center">
             <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 mb-8 relative flex items-center justify-center">
                 <div class="absolute inset-0 bg-accent/25 rounded-full blur-2xl"></div>
                 <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible relative z-10 drop-shadow-[0_0_24px_rgba(255,42,77,0.35)]" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -237,7 +238,7 @@
                     <path d="M64 58H76V72H90L85 83H64V58Z" fill="#ff2a4d"/>
                     <g transform="translate(8, 2) rotate(-22, 38, 38)">
                         <path d="M18 38 L35 10 C38 6, 46 7, 51 15 L53 21 C46 16, 40 17, 38 22 L55 38 Z" fill="url(#hatGradHero)" filter="drop-shadow(0px 4px 10px rgba(255,42,77,0.45))"/>
-                        <path d="M35 10 C45 9, 53 15, 56 26 L50 27 C48 20, 42 16, 36 17 Z" fill="#b3122d"/>
+                        <path d="M35 10 C45 9, 53 15, 56 26 L50 27 C48 20, 42 16, 36 17 Z" fill="#880e24"/>
                         <rect x="14" y="34.5" width="44" height="7.5" rx="3.75" fill="#f4f4f5"/>
                         <circle cx="56.5" cy="28" r="5" fill="#f4f4f5"/>
                     </g>
@@ -257,102 +258,169 @@
 
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300 mb-6">
                 <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-                Güncel Script Altyapısı & Aktif Destek
+                Güncel Dijital Altyapı &amp; Aktif Destek
             </div>
 
             <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white max-w-4xl mx-auto leading-[1.1]">
-                FL — <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-300 to-accent">Script & Dijital Çözümler</span>
+                FL — <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-300 to-accent">Dijital Çözümler</span>
             </h1>
 
             <p class="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto font-light leading-relaxed">
-                Roblox ve diğer popüler oyunlar için geliştirilen güvenilir scriptler, düzenli güncellemeler ve birebir topluluk desteği tek bir merkezde.
+                Brawl Stars boost ve kupa paketleri, düzenli güncellemeler ve birebir topluluk desteği tek bir merkezde.
             </p>
 
-            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="mt-10 flex items-center justify-center">
                 <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent hover:bg-rose-600 text-white font-semibold text-sm transition-all duration-300 shadow-[0_0_25px_rgba(255,42,77,0.35)] hover:shadow-[0_0_35px_rgba(255,42,77,0.55)] flex items-center justify-center gap-2.5">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
                     </svg>
                     <span>Discord'a Katıl</span>
                 </a>
-                <a href="#topluluk" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2.5">
-                    <svg class="w-4 h-4 text-[#229ED9]" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                    </svg>
-                    <span>Telegram'a Katıl</span>
-                </a>
             </div>
         </section>
 
-        <!-- Kategoriler / Scriptlerimiz Bölümü -->
+        <!-- Brawl Stars Ürünleri & Sekmeler -->
         <section id="kategoriler" class="py-20 px-5 sm:px-8 max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-                <div>
-                    <span class="text-accent font-semibold text-xs uppercase tracking-[0.2em]">Scriptlerimiz</span>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Kategoriler</h2>
-                    <p class="text-zinc-400 text-sm mt-2 max-w-md">
-                        Kategori seçerek mevcut scriptleri inceleyebilirsiniz. Yeni scriptler düzenli olarak bu alana eklenecektir.
-                    </p>
-                </div>
+            <div class="flex flex-col items-center text-center mb-12 gap-4">
+                <span class="text-accent font-semibold text-xs uppercase tracking-[0.2em]">Ürünlerimiz</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Brawl Stars</h2>
+                <p class="text-zinc-400 text-sm max-w-md mx-auto">
+                    Paket seçip <strong>Öde</strong> butonuna bas; sabit <strong>1000 TL</strong> bakiyen kontrol edilir ve siparişin tamamlanır.
+                </p>
 
-                <!-- Kategori Sekmeleri (Tabs) -->
-                <div class="flex items-center gap-3 p-1.5 rounded-xl bg-white/[0.03] border border-white/10 w-fit">
-                    <button type="button" data-category="roblox" class="tab-btn active px-5 py-2.5 rounded-lg text-sm font-semibold border border-transparent text-zinc-300 transition-all duration-300 flex items-center gap-2 cursor-pointer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M5.4 2L2 18.6 18.6 22 22 5.4 5.4 2zm8.4 11.8l-3.6-.8.8-3.6 3.6.8-.8 3.6z"/>
-                        </svg>
-                        <span>Roblox</span>
+                <div class="flex items-center justify-center gap-3 p-1.5 rounded-xl bg-white/[0.03] border border-white/10 w-fit mx-auto mt-2">
+                    <button type="button" data-tab="boost" class="tab-btn active px-5 py-2.5 rounded-lg text-sm font-semibold border border-transparent text-zinc-300 transition-all duration-300 cursor-pointer">
+                        Boost
                     </button>
-                    <button type="button" data-category="brawlstars" class="tab-btn px-5 py-2.5 rounded-lg text-sm font-semibold border border-transparent text-zinc-400 hover:text-white transition-all duration-300 flex items-center gap-2 cursor-pointer">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-                        </svg>
-                        <span>Brawl Stars</span>
+                    <button type="button" data-tab="kupa" class="tab-btn px-5 py-2.5 rounded-lg text-sm font-semibold border border-transparent text-zinc-400 hover:text-white transition-all duration-300 cursor-pointer">
+                        Brawl Stars Kupa
                     </button>
                 </div>
             </div>
 
-            <!-- Dinamik Script Grid / Boş Durum (Empty State) Alanı -->
-            <div id="scriptsContainer" class="w-full"></div>
+            <!-- Sekme 1: Boost -->
+            <div id="tabBoost" class="w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 place-items-center">
+                <div class="glass-card rounded-2xl p-4 w-full max-w-md flex flex-col items-center text-center">
+                    <div class="w-full aspect-video rounded-xl overflow-hidden bg-black/60 border border-white/10">
+                        <img
+                            src="https://cdn.discordapp.com/attachments/1554559289044115579/1586699880141955192/IMG_3572.png?ex=6b3240ea&is=6b30ef6a&hm=7c7f7d7b0a9f5c4607d6f845a8539c16c9e391fad6bc63ed2546e71d3eb830d4&"
+                            alt="Brawl Stars Boost"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                    </div>
+                    <span class="mt-3 text-xs font-semibold text-zinc-400">Brawl stars boost vitrini</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-7 w-full max-w-md flex flex-col justify-between gap-5 text-left">
+                    <div>
+                        <span class="text-accent font-semibold text-[11px] uppercase tracking-[0.2em]">Boost</span>
+                        <h3 class="font-display font-bold text-2xl text-white mt-1">Brawl stars boost</h3>
+                        <p class="text-xs text-zinc-400 mt-1.5">Bir paket seç ve Öde butonuna bas.</p>
+
+                        <div class="mt-5 space-y-3" data-group="boost">
+                            <button type="button" data-select-pkg="boost" data-pkg-name="EFSANEVI" data-pkg-price="200 TL" data-pkg-amount="200" data-receipt-type="RANKED BOOST" class="pkg-option w-full flex items-center justify-between rounded-xl bg-accent/15 border border-accent px-4 py-3.5 text-left transition-all cursor-pointer">
+                                <span class="font-display font-bold text-sm text-white">EFSANEVI</span>
+                                <span class="font-display font-extrabold text-sm text-accent">200 TL</span>
+                            </button>
+                            <button type="button" data-select-pkg="boost" data-pkg-name="GIZEMLI" data-pkg-price="75 TL" data-pkg-amount="75" data-receipt-type="RANKED BOOST" class="pkg-option w-full flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/25 px-4 py-3.5 text-left transition-all cursor-pointer">
+                                <span class="font-display font-bold text-sm text-white">GIZEMLI</span>
+                                <span class="font-display font-extrabold text-sm text-emerald-400">75 TL</span>
+                            </button>
+                        </div>
+
+                        <div class="mt-4 rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-3 text-xs text-zinc-300 leading-relaxed flex flex-col gap-2">
+                            <p>Aldıktan sonra aldığınıza dair kanıt atmanız gerekir. Discord veya TikTok'tan ulaşabilirsiniz.</p>
+                            <div class="flex flex-wrap items-center gap-3 text-zinc-200 font-semibold">
+                                <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent hover:underline">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                                    </svg>
+                                    <span>Discord</span>
+                                </a>
+                                <span>TikTok: imflexofficeal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" data-pay-group="boost" class="w-full py-3.5 rounded-xl bg-accent hover:bg-rose-600 text-white font-semibold text-sm text-center transition-all duration-300 cursor-pointer shadow-[0_0_20px_rgba(255,42,77,0.3)]">
+                        Öde
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sekme 2: Brawl Stars Kupa -->
+            <div id="tabKupa" class="hidden w-full max-w-5xl mx-auto grid-cols-1 md:grid-cols-2 gap-6 place-items-center">
+                <div class="glass-card rounded-2xl p-4 w-full max-w-md flex flex-col items-center text-center">
+                    <div class="w-full aspect-video rounded-xl overflow-hidden bg-black/60 border border-white/10">
+                        <img
+                            src="https://cdn.discordapp.com/attachments/1554559289044115579/1586699880141955192/IMG_3572.png?ex=6b3240ea&is=6b30ef6a&hm=7c7f7d7b0a9f5c4607d6f845a8539c16c9e391fad6bc63ed2546e71d3eb830d4&"
+                            alt="Brawl Stars Kupa"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                    </div>
+                    <span class="mt-3 text-xs font-semibold text-zinc-400">Brawl stars kupa vitrini</span>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 sm:p-7 w-full max-w-md flex flex-col justify-between gap-5 text-left">
+                    <div>
+                        <span class="text-accent font-semibold text-[11px] uppercase tracking-[0.2em]">Kupa</span>
+                        <h3 class="font-display font-bold text-2xl text-white mt-1">Brawl Stars Kupa</h3>
+                        <p class="text-xs text-zinc-400 mt-1.5">Bir paket seç ve Öde butonuna bas.</p>
+
+                        <div class="mt-5 space-y-3" data-group="kupa">
+                            <button type="button" data-select-pkg="kupa" data-pkg-name="1000 KUPA" data-pkg-price="250 TL" data-pkg-amount="250" data-receipt-type="KUPA BOOST" class="pkg-option w-full flex items-center justify-between rounded-xl bg-accent/15 border border-accent px-4 py-3.5 text-left transition-all cursor-pointer">
+                                <span class="font-display font-bold text-sm text-white">1000 KUPA</span>
+                                <span class="font-display font-extrabold text-sm text-accent">250 TL</span>
+                            </button>
+                            <button type="button" data-select-pkg="kupa" data-pkg-name="500 KUPA" data-pkg-price="150 TL" data-pkg-amount="150" data-receipt-type="KUPA BOOST" class="pkg-option w-full flex items-center justify-between rounded-xl bg-white/[0.04] border border-white/10 hover:border-white/25 px-4 py-3.5 text-left transition-all cursor-pointer">
+                                <span class="font-display font-bold text-sm text-white">500 KUPA</span>
+                                <span class="font-display font-extrabold text-sm text-emerald-400">150 TL</span>
+                            </button>
+                        </div>
+
+                        <div class="mt-4 rounded-xl bg-white/[0.03] border border-white/10 px-3.5 py-3 text-xs text-zinc-300 leading-relaxed flex flex-col gap-2">
+                            <p>Aldıktan sonra aldığınıza dair kanıt atmanız gerekir. Discord veya TikTok'tan ulaşabilirsiniz.</p>
+                            <div class="flex flex-wrap items-center gap-3 text-zinc-200 font-semibold">
+                                <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-accent hover:underline">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                                    </svg>
+                                    <span>Discord</span>
+                                </a>
+                                <span>TikTok: imflexofficeal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" data-pay-group="kupa" class="w-full py-3.5 rounded-xl bg-accent hover:bg-rose-600 text-white font-semibold text-sm text-center transition-all duration-300 cursor-pointer shadow-[0_0_20px_rgba(255,42,77,0.3)]">
+                        Öde
+                    </button>
+                </div>
+            </div>
         </section>
 
-        <!-- Topluluk (Discord & Telegram) Bölümü -->
+        <!-- Topluluk (Yalnızca Discord) -->
         <section id="topluluk" class="py-20 px-5 sm:px-8 max-w-7xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-accent font-semibold text-xs uppercase tracking-[0.2em]">Topluluk & Destek</span>
+                <span class="text-accent font-semibold text-xs uppercase tracking-[0.2em]">Topluluk &amp; Destek</span>
                 <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Topluluğumuza Katılın</h2>
                 <p class="text-zinc-400 text-sm mt-3">
-                    Güncellemeler, script duyuruları ve destek için resmi Discord ve Telegram kanallarımıza katılın.
+                    Güncellemeler, duyurular ve birebir destek için resmi Discord sunucumuza katılın.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Discord Kartı -->
+            <div class="max-w-2xl mx-auto">
                 <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-6 sm:p-8 flex items-center gap-6 group">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#5865F2]/10 border border-[#5865F2]/30 flex items-center justify-center text-[#5865F2] group-hover:bg-[#5865F2] group-hover:text-white transition-all duration-300">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-accent/10 border border-accent/30 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
                         <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
                         </svg>
                     </div>
                     <div class="flex-1">
-                        <h3 class="font-display font-bold text-xl text-white group-hover:text-[#5865F2] transition-colors">Discord Sunucumuz</h3>
-                        <p class="text-sm text-zinc-400 mt-1">Güncellemeler, script duyuruları ve destek için katıl.</p>
-                    </div>
-                    <div class="text-zinc-600 group-hover:text-white group-hover:translate-x-1 transition-all">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </div>
-                </a>
-
-                <!-- Telegram Kartı -->
-                <a href="#ana-sayfa" class="glass-card rounded-2xl p-6 sm:p-8 flex items-center gap-6 group">
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-[#229ED9]/10 border border-[#229ED9]/30 flex items-center justify-center text-[#229ED9] group-hover:bg-[#229ED9] group-hover:text-white transition-all duration-300">
-                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                        </svg>
-                    </div>
-                    <div class="flex-1">
-                        <h3 class="font-display font-bold text-xl text-white group-hover:text-[#229ED9] transition-colors">Telegram Kanalımız</h3>
-                        <p class="text-sm text-zinc-400 mt-1">Güncellemeler, script duyuruları ve destek için katıl.</p>
+                        <h3 class="font-display font-bold text-xl text-white group-hover:text-accent transition-colors">Discord Sunucumuz</h3>
+                        <p class="text-sm text-zinc-400 mt-1">Güncellemeler, duyurular ve birebir destek için sunucumuza katıl.</p>
                     </div>
                     <div class="text-zinc-600 group-hover:text-white group-hover:translate-x-1 transition-all">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -360,469 +428,462 @@
                 </a>
             </div>
         </section>
-
     </main>
 
-    <!-- Alt Bilgi / Footer -->
     <footer class="relative z-10 border-t border-white/5 bg-[#050505]/90 backdrop-blur-md py-10 px-5 sm:px-8 mt-12">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
             <div class="flex items-center gap-2.5">
                 <span class="font-display font-bold text-white tracking-wider">FL</span>
                 <span class="text-zinc-700">|</span>
-                <span>&copy; 2026 FL Script Store. Tüm hakları saklıdır.</span>
+                <span>&copy; 2026 FL. Tüm hakları saklıdır.</span>
             </div>
             <div class="flex items-center gap-6">
                 <a href="#ana-sayfa" class="hover:text-white transition-colors">Ana Sayfa</a>
-                <a href="#kategoriler" class="hover:text-white transition-colors">Kategoriler</a>
+                <a href="#kategoriler" class="hover:text-white transition-colors">Brawl Stars</a>
                 <a href="#topluluk" class="hover:text-white transition-colors">Topluluk</a>
             </div>
         </div>
     </footer>
 
-    <!-- Bakiye Seç & Yükle Modal (100 TL / 200 TL - Site İçi, Yönlendirme Yok) -->
-    <div id="topUpModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="relative w-full max-w-md rounded-2xl bg-[#0b0b0e]/95 border border-white/10 shadow-[0_25px_60px_-15px_rgba(16,185,129,0.22)] overflow-hidden">
-            <div class="h-1 w-full bg-gradient-to-r from-accent via-emerald-400 to-accent"></div>
-
-            <button type="button" id="closeTopUpModal" aria-label="Kapat" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer">
+    <!-- Beyaz Temalı Ödeme Kontrol Modalı (5 sn spinner, süre yazmıyor) -->
+    <div id="verifyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-sm rounded-2xl bg-white text-zinc-900 shadow-2xl border border-zinc-200 p-7 text-center">
+            <button type="button" id="closeVerifyModal" aria-label="Kapat" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                 </svg>
             </button>
 
-            <div class="p-7 sm:p-8 text-center">
-                <!-- Aşama 1: Bakiye Seçimi (100 TL veya 200 TL) -->
-                <div id="topUpSelectPhase">
-                    <span class="text-emerald-400 font-semibold text-[11px] uppercase tracking-[0.2em]">FL PREMIUM Cüzdan</span>
-                    <h3 class="font-display font-bold text-2xl text-white mt-1.5">Bakiye Seç</h3>
-                    <p class="text-zinc-400 text-xs sm:text-sm mt-1.5">
-                        Hesabınıza yüklemek istediğiniz tutarı seçin. Harici siteye yönlendirme yapılmaz.
-                    </p>
-
-                    <div class="grid grid-cols-2 gap-3.5 mt-6">
-                    <div class="grid grid-cols-1 gap-3.5 mt-6">
-                        <button type="button" id="claim200Btn" data-amount="200" class="amount-option-btn group p-5 rounded-2xl bg-white/[0.03] hover:bg-emerald-500/10 border border-white/10 hover:border-emerald-400/60 transition-all duration-300 cursor-pointer flex flex-col items-center relative overflow-hidden disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-white/[0.03] disabled:hover:border-white/10">
-                            <span id="claim200Title" class="text-2xl font-display font-extrabold text-white group-hover:text-emerald-300">200 TL</span>
-                            <span id="claim200Subtitle" class="text-[11px] text-emerald-400 font-semibold mt-1">Tek Seferlik Paket</span>
-                        </button>
-                    </div>
-                    <p id="claimStatusNote" class="text-[11px] text-zinc-500 mt-4">
-                        Bu 200 TL seçim hakkı hesapta yalnızca 1 kez kullanılabilir.
-                    </p>
+            <div id="verifyChecking" class="flex flex-col items-center py-4">
+                <div class="relative w-16 h-16 mb-5 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-4 border-zinc-200"></div>
+                    <div class="absolute inset-0 rounded-full border-4 border-t-zinc-900 border-r-transparent border-b-transparent border-l-transparent animate-spin"></div>
                 </div>
+                <h3 class="font-display font-extrabold text-lg tracking-wide text-zinc-900 uppercase">ÖDEME KONTROL EDİLİYOR</h3>
+                <p class="text-xs text-zinc-500 mt-1.5">Sabit 1000 TL bakiye durumu doğrulanıyor...</p>
+            </div>
 
-                <!-- Aşama 2: 5 Saniye Sipariş Yükleniyor -->
-                <div id="topUpLoadingPhase" class="hidden flex-col items-center">
-                    <div class="relative w-16 h-16 mb-6 flex items-center justify-center">
-                        <div class="absolute inset-0 rounded-full border-4 border-emerald-500/20"></div>
-                        <div class="w-16 h-16 rounded-full border-4 border-transparent border-t-emerald-400 border-r-emerald-400 animate-spin shadow-[0_0_20px_rgba(16,185,129,0.35)]"></div>
-                    </div>
-                    <span class="text-emerald-400 font-semibold text-[11px] uppercase tracking-[0.2em] mb-1.5">Bakiye Yükleme</span>
-                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
-                        <span id="selectedAmountLabel">100 TL</span> yükleniyor...
-                    </h3>
-                    <p class="text-zinc-400 text-xs sm:text-sm mt-2">
-                        Lütfen bekleyin, bakiyeniz işleniyor (<span id="loadingSecondsLeft" class="text-emerald-400 font-semibold">5</span>s).
-                    </p>
-                    <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mt-6">
-                        <div id="loadingProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-emerald-300 rounded-full w-0"></div>
-                    </div>
+            <div id="verifyApproved" class="hidden flex-col items-center py-4">
+                <div class="w-16 h-16 mb-3 rounded-full bg-emerald-100 flex items-center justify-center animate-pop-in">
+                    <span class="text-3xl leading-none" aria-hidden="true">✅</span>
                 </div>
+                <h3 class="font-display font-bold text-lg text-zinc-900">Bakiyeniz doğrulandı, alabilirsiniz</h3>
+                <p id="verifyPkgInfo" class="text-xs text-zinc-500 mt-1.5"></p>
+                <button type="button" id="continueToCheckoutBtn" class="mt-5 w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm cursor-pointer">
+                    Siparişi Tamamla
+                </button>
+            </div>
 
-                <!-- Aşama 3: Başarılı -->
-                <div id="topUpSuccessPhase" class="hidden flex-col items-center">
-                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 mb-5 shadow-[0_0_25px_rgba(16,185,129,0.25)]">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            <div id="verifyDenied" class="hidden flex-col items-center py-4">
+                <div class="w-16 h-16 mb-3 rounded-full bg-rose-100 flex items-center justify-center animate-pop-in">
+                    <span class="text-3xl leading-none" aria-hidden="true">⚠️</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-zinc-900">Tek seferlik bakiyeniz kullanıldı</h3>
+                <p class="text-xs text-zinc-500 mt-1.5">300 TL tek seferlik bakiyeniz harcandı; yeni bakiye yükleme kapalıdır.</p>
+                <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" class="mt-5 w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-semibold text-sm inline-flex items-center justify-center">
+                    Discord Destek
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ödeme İşlem Modalı (4 saniye -> ✅) -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-sm rounded-2xl border border-white/10 bg-[#0d0d10]/95 backdrop-blur-xl shadow-2xl p-6 sm:p-7 text-center">
+            <button type="button" id="closeCheckoutModal" aria-label="Kapat" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div id="checkoutLoading" class="flex flex-col items-center py-4">
+                <div class="relative w-16 h-16 mb-5 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-4 border-accent/20"></div>
+                    <div class="absolute inset-0 rounded-full border-4 border-t-accent border-r-white/70 border-b-transparent border-l-transparent animate-spin"></div>
+                    <span id="checkoutSeconds" class="font-display font-bold text-lg text-white">4</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white">Siparişiniz tamamlanıyor...</h3>
+                <p id="checkoutSummary" class="text-xs text-zinc-400 mt-1.5"></p>
+                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-6">
+                    <div id="checkoutProgressBar" class="h-full bg-gradient-to-r from-accent to-rose-400 rounded-full"></div>
+                </div>
+            </div>
+
+            <div id="checkoutDone" class="hidden flex-col items-center py-4">
+                <div class="w-16 h-16 mb-3 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center animate-pop-in">
+                    <span class="text-3xl leading-none" aria-hidden="true">✅</span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white">Siparişiniz tamamlandı!</h3>
+                <p class="text-xs text-zinc-400 mt-1.5">1000 TL bakiyeniz değişmedi. Detaylar Bildirimler kısmına eklendi.</p>
+                <button type="button" id="goToNotifFromCheckout" class="mt-5 w-full py-3 rounded-xl bg-accent hover:bg-rose-600 text-white font-semibold text-sm cursor-pointer">
+                    Bildirimlere Git
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirimler Modalı -->
+    <div id="notifModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md max-h-[90vh] overflow-y-auto no-scrollbar rounded-2xl border border-white/10 bg-[#0d0d10]/95 backdrop-blur-xl shadow-2xl p-6">
+            <button type="button" id="closeNotifModal" aria-label="Kapat" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div id="notifListView">
+                <span class="text-accent font-semibold text-[11px] uppercase tracking-[0.2em]">FL Bildirim</span>
+                <h3 class="font-display font-bold text-2xl text-white mt-1">Bildirimler</h3>
+                <p class="text-xs text-zinc-400 mt-1">Siparişine dokunarak satın alım kartını açabilirsin.</p>
+                <div id="notifList" class="mt-5 space-y-3"></div>
+            </div>
+
+            <div id="notifDetailView" class="hidden">
+                <button type="button" id="notifBackBtn" class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 hover:text-white mb-4 cursor-pointer">
+                    <span>← Bildirimlere Dön</span>
+                </button>
+
+                <div class="rounded-2xl border border-accent/40 bg-gradient-to-b from-[#171217] via-[#0d0d10] to-[#050505] p-5 text-center shadow-[0_0_35px_rgba(255,42,77,0.18)]">
+                    <div class="mx-auto w-14 h-14 rounded-2xl bg-black/80 border border-accent/40 flex items-center justify-center mb-3">
+                        <svg viewBox="0 0 100 100" class="w-11 h-11 overflow-visible" fill="none">
+                            <path d="M27 32H55L50 41H37V48H48L44 56H37V70H27V32Z" fill="#ffffff"/>
+                            <path d="M53 50H63V61H75L71 70H53V50Z" fill="#ff2a4d"/>
+                            <g transform="translate(8, 0) rotate(-22, 32, 32)">
+                                <path d="M16 32 L30 9 C32 6, 39 7, 43 13 L45 18 C39 14, 34 15, 32 19 L46 32 Z" fill="#ff2a4d"/>
+                                <rect x="13" y="29" width="36" height="6.5" rx="3.25" fill="#f4f4f5"/>
+                            </g>
                         </svg>
                     </div>
-                    <span class="text-emerald-400 font-semibold text-[11px] uppercase tracking-[0.2em] mb-1.5">İşlem Tamamlandı</span>
-                    <h3 class="font-display font-bold text-xl text-white">
-                        <span id="addedAmountText">100 TL</span> hesabınıza eklendi!
-                    </h3>
-                    <p class="text-zinc-400 text-xs sm:text-sm mt-2">
-                        Güncel bakiyeniz: <span id="newBalanceText" class="text-emerald-400 font-bold">100 TL</span>
-                    </p>
-                    <button type="button" id="topUpDoneBtn" class="mt-6 px-8 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-sm transition-all cursor-pointer">
-                        Tamam
-                    </button>
+                    <div class="font-display font-extrabold text-xs tracking-[0.25em] text-zinc-300 uppercase">FL</div>
+                    <h4 id="receiptTitle" class="font-display font-extrabold text-2xl text-white mt-2 tracking-wide">RANKED BOOST</h4>
+                    <p class="text-sm font-semibold text-emerald-400 mt-1">ÜRÜNÜNÜZ BAŞARIYLA SATIN ALINMIŞTIR</p>
+                    <div id="receiptPkg" class="mt-3 inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-zinc-300"></div>
+
+                    <div class="mt-4 rounded-xl bg-black/60 border border-white/10 p-3.5 text-xs text-zinc-200 leading-relaxed">
+                        VE BU BİLGİYİ DİSCORD'DAN VEYA TİKTOK'TAN GÖNDERMENİZ GEREKECEKTİR.
+                        <div class="mt-2 font-bold text-accent">TİKTOK HESABI: imflexofficeal</div>
+                        <div class="mt-1">
+                            <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" class="underline text-zinc-300 hover:text-white">Discord Sunucusuna Git</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- JavaScript: Kategori Yönetimi, Aktif Profil & Bakiye, Kar Yağışı -->
     <script>
-        const scriptsData = {
-            roblox: [],
-            brawlstars: []
-        };
-
-        const scriptsContainer = document.getElementById('scriptsContainer');
-        const tabButtons = document.querySelectorAll('.tab-btn');
-
-        function renderCategory(categoryKey) {
-            const items = scriptsData[categoryKey] || [];
-
-            if (items.length === 0) {
-                scriptsContainer.innerHTML = `
-                    <div class="glass-card rounded-2xl p-10 sm:p-16 text-center border border-white/10">
-                        <div class="mx-auto w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-zinc-500 mb-6">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/>
-                            </svg>
-                        </div>
-                        <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-2">
-                            Henüz Script Eklenmedi
-                        </h3>
-                        <p class="text-zinc-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed mb-8">
-                            Şu an bu kategoride ürün/script bulunmuyor. Yakında eklenecek.
-                        </p>
-                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                            <a href="https://discord.gg/uwBTuNsMm" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-accent hover:bg-rose-600 text-white text-sm font-semibold transition-all duration-300 shadow-[0_0_20px_rgba(255,42,77,0.25)]">
-                                Discord'dan Takip Et
-                            </a>
-                            <a href="#topluluk" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/10 text-sm font-semibold transition-all duration-300">
-                                Telegram'a Katıl
-                            </a>
-                        </div>
-                    </div>
-                `;
-                return;
-            }
-
-            const cardsHtml = items.map(item => `
-                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="font-display font-bold text-xl text-white">${item.title}</h3>
-                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                ${item.status || 'Aktif'}
-                            </span>
-                        </div>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-6">${item.description}</p>
-                    </div>
-                    <div class="flex items-center justify-between pt-4 border-t border-white/5">
-                        <span class="font-display font-bold text-lg text-white">${item.price}</span>
-                        <a href="${item.link || '#topluluk'}" class="px-4 py-2 rounded-lg bg-accent hover:bg-rose-600 text-white text-xs font-semibold transition-colors">
-                            Satın Al
-                        </a>
-                    </div>
-                </div>
-            `).join('');
-
-            scriptsContainer.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${cardsHtml}</div>`;
-        }
-
-        tabButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                tabButtons.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                renderCategory(btn.getAttribute('data-category'));
-            });
-        });
-
-        // ============================================================
-        // Varsayılan Aktif Kullanıcı & Tek Seferlik 200 TL Bakiye Sistemi
-        // ============================================================
-        const BALANCE_STORAGE_KEY = 'fl_balance_tl';
-        const CLAIMED_STORAGE_KEY = 'fl_200_claimed';
-        const DEFAULT_USERNAME = 'FL_Member';
-
-        const loggedInUsernameEl = document.getElementById('loggedInUsername');
-        const userBalanceTextEl = document.getElementById('userBalanceText');
-
-        function getBalance() {
-            try {
-                const raw = localStorage.getItem(BALANCE_STORAGE_KEY);
-                if (raw === null) {
-                    localStorage.setItem(BALANCE_STORAGE_KEY, '200');
-                    return 200;
-                }
-                const parsed = parseInt(raw, 10);
-                return Number.isFinite(parsed) && parsed >= 0 ? parsed : 200;
-            } catch {
-                return 200;
-            }
-        }
-
-        function setBalance(amount) {
-            const safeAmount = Math.max(0, Math.floor(amount));
-            try {
-                localStorage.setItem(BALANCE_STORAGE_KEY, String(safeAmount));
-            } catch {
-                // Depolama erişimi kısıtlıysa sessizce devam et
-            }
-            updateProfileUI();
-        }
-
-        function is200Claimed() {
-            try {
-                return localStorage.getItem(CLAIMED_STORAGE_KEY) === 'true';
-            } catch {
-                return false;
-            }
-        }
-
-        function set200Claimed() {
-            try {
-                localStorage.setItem(CLAIMED_STORAGE_KEY, 'true');
-            } catch {
-                // Depolama erişimi kısıtlıysa sessizce devam et
-            }
-            syncClaimButtonState();
-        }
-
-        function updateProfileUI() {
-            loggedInUsernameEl.textContent = DEFAULT_USERNAME;
-            userBalanceTextEl.textContent = `${getBalance()} TL`;
-        }
-
-        // ============================================================
-        // Bakiye Seç & Yükle Modal (Sadece 200 TL - Tek Seferlik Kilit)
-        // ============================================================
-        const topUpModal = document.getElementById('topUpModal');
-        const openTopUpBtn = document.getElementById('openTopUpBtn');
-        const quickAddBalanceBtn = document.getElementById('quickAddBalanceBtn');
-        const closeTopUpModalBtn = document.getElementById('closeTopUpModal');
-        const topUpDoneBtn = document.getElementById('topUpDoneBtn');
-
-        const topUpSelectPhase = document.getElementById('topUpSelectPhase');
-        const topUpLoadingPhase = document.getElementById('topUpLoadingPhase');
-        const topUpSuccessPhase = document.getElementById('topUpSuccessPhase');
-
-        const claim200Btn = document.getElementById('claim200Btn');
-        const claim200Title = document.getElementById('claim200Title');
-        const claim200Subtitle = document.getElementById('claim200Subtitle');
-        const claimStatusNote = document.getElementById('claimStatusNote');
-        const selectedAmountLabel = document.getElementById('selectedAmountLabel');
-        const loadingSecondsLeft = document.getElementById('loadingSecondsLeft');
-        const loadingProgressBar = document.getElementById('loadingProgressBar');
-        const addedAmountText = document.getElementById('addedAmountText');
-        const newBalanceText = document.getElementById('newBalanceText');
-
-        let loadingTimerInterval = null;
-        let finishTopUpTimeout = null;
-
-        function clearTopUpTimers() {
-            if (loadingTimerInterval) {
-                clearInterval(loadingTimerInterval);
-                loadingTimerInterval = null;
-            }
-            if (finishTopUpTimeout) {
-                clearTimeout(finishTopUpTimeout);
-                finishTopUpTimeout = null;
-            }
-        }
-
-        function syncClaimButtonState() {
-            const claimed = is200Claimed();
-            claim200Btn.disabled = claimed;
-            if (claimed) {
-                claim200Title.textContent = '200 TL (Kullanıldı)';
-                claim200Subtitle.textContent = 'Tek seferlik hak zaten alındı';
-                claim200Subtitle.className = 'text-[11px] text-zinc-400 font-semibold mt-1';
-                claimStatusNote.textContent = 'Bu hesapta 200 TL seçme hakkı kullanıldı ve kilitlendi.';
-                claimStatusNote.className = 'text-[11px] text-amber-400 mt-4';
-            } else {
-                claim200Title.textContent = '200 TL';
-                claim200Subtitle.textContent = 'Tek Seferlik Paket';
-                claim200Subtitle.className = 'text-[11px] text-emerald-400 font-semibold mt-1';
-                claimStatusNote.textContent = 'Bu 200 TL seçim hakkı hesapta yalnızca 1 kez kullanılabilir.';
-                claimStatusNote.className = 'text-[11px] text-zinc-500 mt-4';
-            }
-        }
-
-        function showTopUpPhase(phase) {
-            topUpSelectPhase.classList.add('hidden');
-            topUpLoadingPhase.classList.add('hidden');
-            topUpLoadingPhase.classList.remove('flex');
-            topUpSuccessPhase.classList.add('hidden');
-            topUpSuccessPhase.classList.remove('flex');
-
-            if (phase === 'select') {
-                syncClaimButtonState();
-                topUpSelectPhase.classList.remove('hidden');
-            } else if (phase === 'loading') {
-                topUpLoadingPhase.classList.remove('hidden');
-                topUpLoadingPhase.classList.add('flex');
-            } else if (phase === 'success') {
-                topUpSuccessPhase.classList.remove('hidden');
-                topUpSuccessPhase.classList.add('flex');
-            }
-        }
-
-        function openTopUpSelectorModal() {
-            clearTopUpTimers();
-            loadingProgressBar.classList.remove('progress-bar-5s');
-            showTopUpPhase('select');
-            topUpModal.classList.remove('hidden');
-            topUpModal.classList.add('flex');
-        }
-
-        function startAmountTopUp() {
-            if (is200Claimed()) {
-                syncClaimButtonState();
-                return;
-            }
-
-            clearTopUpTimers();
-            const safeAmount = 200;
-
-            selectedAmountLabel.textContent = `${safeAmount} TL`;
-            loadingSecondsLeft.textContent = '5';
-            showTopUpPhase('loading');
-
-            loadingProgressBar.classList.remove('progress-bar-5s');
-            void loadingProgressBar.offsetWidth;
-            loadingProgressBar.classList.add('progress-bar-5s');
-
-            let secondsLeft = 5;
-            loadingTimerInterval = setInterval(() => {
-                secondsLeft -= 1;
-                if (secondsLeft >= 0) {
-                    loadingSecondsLeft.textContent = String(secondsLeft);
-                }
-                if (secondsLeft <= 0) {
-                    clearInterval(loadingTimerInterval);
-                    loadingTimerInterval = null;
-                }
-            }, 1000);
-
-            finishTopUpTimeout = setTimeout(() => {
-                const updatedBalance = getBalance() + safeAmount;
-                setBalance(updatedBalance);
-                set200Claimed();
-
-                addedAmountText.textContent = `${safeAmount} TL`;
-                newBalanceText.textContent = `${updatedBalance} TL`;
-                showTopUpPhase('success');
-            }, 5000);
-        }
-
-        function closeTopUpModal() {
-            clearTopUpTimers();
-            loadingProgressBar.classList.remove('progress-bar-5s');
-            topUpModal.classList.add('hidden');
-            topUpModal.classList.remove('flex');
-        }
-
-        openTopUpBtn.addEventListener('click', openTopUpSelectorModal);
-        quickAddBalanceBtn.addEventListener('click', openTopUpSelectorModal);
-        closeTopUpModalBtn.addEventListener('click', closeTopUpModal);
-        topUpDoneBtn.addEventListener('click', closeTopUpModal);
-        claim200Btn.addEventListener('click', startAmountTopUp);
-
-        topUpModal.addEventListener('click', (e) => {
-            if (e.target === topUpModal) {
-                closeTopUpModal();
-            }
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !topUpModal.classList.contains('hidden')) {
-                closeTopUpModal();
-            }
-        });
-
-        // ============================================================
-        // HTML5 Canvas Kar Yağışı Animasyonu
-        // ============================================================
-        const canvas = document.getElementById('snowCanvas');
-        const ctx = canvas.getContext('2d');
-
-        let width, height, dpr;
-        let snowflakes = [];
-
-        function resizeCanvas() {
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            width = window.innerWidth;
-            height = window.innerHeight;
-            canvas.width = width * dpr;
-            canvas.height = height * dpr;
-            canvas.style.width = width + 'px';
-            canvas.style.height = height + 'px';
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        class Snowflake {
-            constructor() {
-                this.reset(true);
-            }
-
-            reset(initial = false) {
-                this.depth = Math.random() * 0.7 + 0.3;
-                this.x = Math.random() * width;
-                this.y = initial ? Math.random() * height : -15;
-                this.radius = this.depth * 2.6 + 0.8;
-                this.speedY = this.depth * 1.4 + 0.45;
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.opacity = this.depth * 0.65 + 0.25;
-                this.swing = Math.random() * Math.PI * 2;
-                this.swingSpeed = Math.random() * 0.02 + 0.008;
-                this.swingRange = this.depth * 0.45 + 0.15;
-            }
-
-            update() {
-                this.swing += this.swingSpeed;
-                this.y += this.speedY;
-                this.x += this.speedX + Math.sin(this.swing) * this.swingRange;
-
-                if (this.y > height + 15) {
-                    this.reset(false);
-                }
-                if (this.x > width + 15) {
-                    this.x = -15;
-                } else if (this.x < -15) {
-                    this.x = width + 15;
-                }
-            }
-
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
-                ctx.shadowBlur = this.radius * 2.5;
-                ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
-                ctx.fill();
-            }
-        }
-
-        function initSnow() {
-            resizeCanvas();
-            snowflakes = [];
-            const flakeCount = Math.min(Math.floor(window.innerWidth / 6), 180);
-            for (let i = 0; i < flakeCount; i++) {
-                snowflakes.push(new Snowflake());
-            }
-        }
-
-        function animateSnow() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < snowflakes.length; i++) {
-                snowflakes[i].update();
-                snowflakes[i].draw();
-            }
-            ctx.shadowBlur = 0;
-            requestAnimationFrame(animateSnow);
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-
         function initApp() {
-            getBalance();
-            updateProfileUI();
-            syncClaimButtonState();
-            renderCategory('roblox');
-            initSnow();
-            animateSnow();
-        }
+            const NOTIF_STORAGE_KEY = 'fl_notifications';
+            const BALANCE_STORAGE_KEY = 'fl_balance';
+            const BALANCE_SIG_KEY = 'fl_balance_sig';
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initApp);
-        } else {
-            initApp();
+            // Kapanış içinde dondurulmuş sabit bakiye politikası (1000 TL)
+            const BalanceVault = (function createBalanceVault() {
+                const policy = Object.freeze({
+                    amount: 1000,
+                    currency: 'TL',
+                    salt: 'FL_SEAL_v1_9941'
+                });
+
+                function computeSignature(value) {
+                    const raw = `${policy.salt}:${value}:${policy.currency}`;
+                    let hash = 2166136261;
+                    for (let i = 0; i < raw.length; i += 1) {
+                        hash ^= raw.charCodeAt(i);
+                        hash = Math.imul(hash, 16777619);
+                    }
+                    return (hash >>> 0).toString(16).padStart(8, '0');
+                }
+
+                function syncStorage(notifyTamper) {
+                    let tampered = false;
+                    try {
+                        const storedVal = localStorage.getItem(BALANCE_STORAGE_KEY);
+                        const storedSig = localStorage.getItem(BALANCE_SIG_KEY);
+                        const expectedSig = computeSignature(policy.amount);
+
+                        if (storedVal !== String(policy.amount) || storedSig !== expectedSig) {
+                            tampered = storedVal !== null || storedSig !== null;
+                        }
+
+                        localStorage.setItem(BALANCE_STORAGE_KEY, String(policy.amount));
+                        localStorage.setItem(BALANCE_SIG_KEY, expectedSig);
+                    } catch {
+                        // Depolama erişimi kısıtlıysa bellek içi sabit değeri koru
+                    }
+                    return tampered;
+                }
+
+                return Object.freeze({
+                    getFixedAmount: () => policy.amount,
+                    verifyAndRestore: (onTamper) => {
+                        const wasTampered = syncStorage(true);
+                        if (wasTampered && typeof onTamper === 'function') {
+                            onTamper();
+                        }
+                        return policy.amount;
+                    }
+                });
+            })();
+
+            const selectedPackages = {
+                boost: { name: 'EFSANEVI', price: '200 TL', amount: 200, receiptType: 'RANKED BOOST' },
+                kupa: { name: '1000 KUPA', price: '250 TL', amount: 250, receiptType: 'KUPA BOOST' },
+            };
+            let pendingPackage = null;
+
+            const headerBalanceText = document.getElementById('headerBalanceText');
+            const guardToast = document.getElementById('guardToast');
+            const guardToastText = document.getElementById('guardToastText');
+            const devtoolsOverlay = document.getElementById('devtoolsOverlay');
+            let guardToastTimer = null;
+
+            function showGuardToast(message) {
+                if (!guardToast || !guardToastText) return;
+                guardToastText.textContent = message;
+                guardToast.classList.remove('hidden');
+                guardToast.classList.add('flex');
+                if (guardToastTimer) clearTimeout(guardToastTimer);
+                guardToastTimer = setTimeout(() => {
+                    guardToast.classList.add('hidden');
+                    guardToast.classList.remove('flex');
+                }, 2400);
+            }
+
+            function getBalance() {
+                return BalanceVault.verifyAndRestore(() => {
+                    showGuardToast('Bakiye değişikliği engellendi; sabit 1000 TL geri yüklendi.');
+                });
+            }
+
+            function updateBalanceUI() {
+                const current = getBalance();
+                if (headerBalanceText) {
+                    headerBalanceText.textContent = `${current} ${'TL'}`;
+                    headerBalanceText.classList.add('text-emerald-400');
+                    headerBalanceText.classList.remove('text-zinc-500');
+                }
+            }
+
+            updateBalanceUI();
+
+            // Periyodik bakiye bütünlüğü denetimi + cross-tab storage dinleyicisi
+            setInterval(updateBalanceUI, 2000);
+            window.addEventListener('storage', (event) => {
+                if (event.key === BALANCE_STORAGE_KEY || event.key === BALANCE_SIG_KEY) {
+                    updateBalanceUI();
+                }
+            });
+
+            // F12 / Sağ tık / Kısayol caydırıcıları
+            document.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                showGuardToast('Sağ tık menüsü bu sayfada devre dışı bırakıldı.');
+            });
+
+            document.addEventListener('keydown', (e) => {
+                const key = (e.key || '').toLowerCase();
+                const isF12 = e.keyCode === 123 || key === 'f12';
+                const isCtrlOrCmdShiftInspect = (e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key);
+                const isMacOptionInspect = e.metaKey && e.altKey && ['i', 'j', 'c'].includes(key);
+                const isViewSource = (e.ctrlKey || e.metaKey) && key === 'u';
+                const isSavePage = (e.ctrlKey || e.metaKey) && key === 's';
+
+                if (isF12 || isCtrlOrCmdShiftInspect || isMacOptionInspect || isViewSource || isSavePage) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    showGuardToast('Geliştirici kısayolları bu sayfada engellendi.');
+                }
+            }, true);
+
+            function checkDevToolsState() {
+                if (!devtoolsOverlay) return;
+                const widthGap = Math.abs(window.outerWidth - window.innerWidth) > 170;
+                const heightGap = Math.abs(window.outerHeight - window.innerHeight) > 170;
+                const isOpen = widthGap || heightGap;
+
+                if (isOpen) {
+                    devtoolsOverlay.classList.remove('hidden');
+                    devtoolsOverlay.classList.add('flex');
+                } else {
+                    devtoolsOverlay.classList.add('hidden');
+                    devtoolsOverlay.classList.remove('flex');
+                }
+            }
+
+            checkDevToolsState();
+            window.addEventListener('resize', checkDevToolsState);
+            setInterval(checkDevToolsState, 1500);
+
+            // Paket seçimi
+            document.querySelectorAll('.pkg-option').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const group = btn.getAttribute('data-select-pkg');
+                    document.querySelectorAll(`.pkg-option[data-select-pkg="${group}"]`).forEach((b) => {
+                        b.classList.remove('bg-accent/15', 'border-accent');
+                        b.classList.add('bg-white/[0.04]', 'border-white/10');
+                    });
+                    btn.classList.remove('bg-white/[0.04]', 'border-white/10');
+                    btn.classList.add('bg-accent/15', 'border-accent');
+                    selectedPackages[group] = {
+                        name: btn.getAttribute('data-pkg-name'),
+                        price: btn.getAttribute('data-pkg-price'),
+                        amount: Number(btn.getAttribute('data-pkg-amount') || '0'),
+                        receiptType: btn.getAttribute('data-receipt-type'),
+                    };
+                });
+            });
+
+            // Sekme geçişi
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabBoost = document.getElementById('tabBoost');
+            const tabKupa = document.getElementById('tabKupa');
+            tabButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-tab');
+                    tabButtons.forEach((b) => { b.classList.remove('active', 'text-zinc-300'); b.classList.add('text-zinc-400'); });
+                    btn.classList.add('active'); btn.classList.remove('text-zinc-400');
+                    if (target === 'kupa') {
+                        tabBoost.classList.add('hidden'); tabBoost.classList.remove('grid');
+                        tabKupa.classList.remove('hidden'); tabKupa.classList.add('grid');
+                    } else {
+                        tabKupa.classList.add('hidden'); tabKupa.classList.remove('grid');
+                        tabBoost.classList.remove('hidden'); tabBoost.classList.add('grid');
+                    }
+                });
+            });
+
+            // Bildirimler
+            const notifModal = document.getElementById('notifModal'), openNotifBtn = document.getElementById('openNotifBtn'), closeNotifModalBtn = document.getElementById('closeNotifModal');
+            const notifBadge = document.getElementById('notifBadge'), notifList = document.getElementById('notifList'), notifListView = document.getElementById('notifListView'), notifDetailView = document.getElementById('notifDetailView'), notifBackBtn = document.getElementById('notifBackBtn');
+            const receiptTitle = document.getElementById('receiptTitle'), receiptPkg = document.getElementById('receiptPkg');
+
+            function getNotifications() { try { return JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY) || '[]'); } catch { return []; } }
+            function saveNotifications(list) { try { localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(list)); } catch {} }
+            function renderNotifications() {
+                const list = getNotifications();
+                const unread = list.filter((n) => !n.read).length;
+                if (unread > 0) { notifBadge.textContent = String(unread); notifBadge.classList.remove('hidden'); }
+                else { notifBadge.classList.add('hidden'); }
+                if (list.length === 0) {
+                    notifList.innerHTML = `<div class="rounded-xl border border-white/10 bg-white/[0.02] p-5 text-center text-xs text-zinc-400">Henüz bildirim yok. Bir paket seçip Öde butonuna bas.</div>`;
+                    return;
+                }
+                notifList.innerHTML = list.map((item) => `
+                    <button type="button" data-notif-id="${item.id}" class="notif-item w-full text-left rounded-xl border ${item.read ? 'border-white/10 bg-white/[0.02]' : 'border-accent/40 bg-accent/10'} hover:border-accent p-4 transition-all cursor-pointer flex items-center justify-between gap-3">
+                        <div><div class="font-display font-bold text-sm text-white">${item.receiptType} — ${item.pkgName}</div><div class="text-xs text-emerald-400 mt-0.5">Ürününüz başarıyla satın alınmıştır (${item.price})</div></div>
+                        <span class="text-[11px] font-semibold text-accent shrink-0">Aç →</span>
+                    </button>
+                `).join('');
+                notifList.querySelectorAll('.notif-item').forEach((el) => {
+                    el.addEventListener('click', () => {
+                        const id = el.getAttribute('data-notif-id');
+                        const current = getNotifications();
+                        const found = current.find((x) => x.id === id);
+                        if (!found) return;
+                        found.read = true; saveNotifications(current); renderNotifications();
+                        receiptTitle.textContent = found.receiptType; receiptPkg.textContent = `${found.pkgName} • ${found.price}`;
+                        notifListView.classList.add('hidden'); notifDetailView.classList.remove('hidden');
+                    });
+                });
+            }
+            function openNotifModal(openFirstReceipt = false) {
+                renderNotifications();
+                const list = getNotifications();
+                if (openFirstReceipt && list.length > 0) {
+                    list[0].read = true; saveNotifications(list); renderNotifications();
+                    receiptTitle.textContent = list[0].receiptType; receiptPkg.textContent = `${list[0].pkgName} • ${list[0].price}`;
+                    notifListView.classList.add('hidden'); notifDetailView.classList.remove('hidden');
+                } else { notifListView.classList.remove('hidden'); notifDetailView.classList.add('hidden'); }
+                notifModal.classList.remove('hidden'); notifModal.classList.add('flex');
+            }
+            function closeNotifModal() { notifModal.classList.add('hidden'); notifModal.classList.remove('flex'); }
+            openNotifBtn.addEventListener('click', () => openNotifModal(false));
+            closeNotifModalBtn.addEventListener('click', closeNotifModal);
+            notifBackBtn.addEventListener('click', () => { notifDetailView.classList.add('hidden'); notifListView.classList.remove('hidden'); });
+            notifModal.addEventListener('click', (e) => { if (e.target === notifModal) closeNotifModal(); });
+            renderNotifications();
+
+            // Beyaz Temalı Ödeme Kontrol Modalı (5 sn)
+            const verifyModal = document.getElementById('verifyModal'), closeVerifyModalBtn = document.getElementById('closeVerifyModal');
+            const verifyChecking = document.getElementById('verifyChecking'), verifyApproved = document.getElementById('verifyApproved'), verifyDenied = document.getElementById('verifyDenied');
+            const verifyPkgInfo = document.getElementById('verifyPkgInfo'), continueToCheckoutBtn = document.getElementById('continueToCheckoutBtn');
+            let verifyTimeout = null;
+
+            function closeVerifyModal() { clearTimeout(verifyTimeout); verifyTimeout = null; verifyModal.classList.add('hidden'); verifyModal.classList.remove('flex'); }
+            closeVerifyModalBtn.addEventListener('click', closeVerifyModal);
+            verifyModal.addEventListener('click', (e) => { if (e.target === verifyModal) closeVerifyModal(); });
+
+            // Öde Akışı (4 sn -> ✅)
+            const checkoutModal = document.getElementById('checkoutModal'), closeCheckoutModalBtn = document.getElementById('closeCheckoutModal');
+            const checkoutLoading = document.getElementById('checkoutLoading'), checkoutDone = document.getElementById('checkoutDone');
+            const checkoutSeconds = document.getElementById('checkoutSeconds'), checkoutSummary = document.getElementById('checkoutSummary'), checkoutProgressBar = document.getElementById('checkoutProgressBar');
+            const goToNotifFromCheckout = document.getElementById('goToNotifFromCheckout');
+            let cInterval = null, cTimeout = null;
+
+            function clearCheckoutTimers() { clearInterval(cInterval); clearTimeout(cTimeout); cInterval = cTimeout = null; }
+            function closeCheckoutModal() { clearCheckoutTimers(); checkoutModal.classList.add('hidden'); checkoutModal.classList.remove('flex'); }
+            closeCheckoutModalBtn.addEventListener('click', closeCheckoutModal);
+            checkoutModal.addEventListener('click', (e) => { if (e.target === checkoutModal) closeCheckoutModal(); });
+            goToNotifFromCheckout.addEventListener('click', () => { closeCheckoutModal(); openNotifModal(true); });
+
+            function startCheckoutFlow(pkg) {
+                clearCheckoutTimers();
+                checkoutSummary.textContent = `${pkg.name} (${pkg.price})`;
+                checkoutLoading.classList.remove('hidden'); checkoutLoading.classList.add('flex');
+                checkoutDone.classList.add('hidden'); checkoutDone.classList.remove('flex');
+                checkoutModal.classList.remove('hidden'); checkoutModal.classList.add('flex');
+                checkoutSeconds.textContent = '4';
+                checkoutProgressBar.classList.remove('progress-bar-4s'); void checkoutProgressBar.offsetWidth; checkoutProgressBar.classList.add('progress-bar-4s');
+                let s = 4; cInterval = setInterval(() => { s -= 1; if (s >= 0) checkoutSeconds.textContent = String(s); }, 1000);
+                cTimeout = setTimeout(() => {
+                updateBalanceUI();
+                const list = getNotifications();
+                    list.unshift({ id: String(Date.now()), receiptType: pkg.receiptType, pkgName: pkg.name, price: pkg.price, read: false });
+                    saveNotifications(list); renderNotifications();
+                    checkoutLoading.classList.add('hidden'); checkoutLoading.classList.remove('flex');
+                    checkoutDone.classList.remove('hidden'); checkoutDone.classList.add('flex');
+                }, 4000);
+            }
+
+            continueToCheckoutBtn.addEventListener('click', () => {
+                const pkg = pendingPackage;
+                closeVerifyModal();
+                if (pkg) startCheckoutFlow(pkg);
+            });
+
+            document.querySelectorAll('[data-pay-group]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const group = btn.getAttribute('data-pay-group');
+                    pendingPackage = selectedPackages[group];
+                    clearTimeout(verifyTimeout);
+                    verifyChecking.classList.remove('hidden'); verifyChecking.classList.add('flex');
+                    verifyApproved.classList.add('hidden'); verifyApproved.classList.remove('flex');
+                    verifyDenied.classList.add('hidden'); verifyDenied.classList.remove('flex');
+                    verifyModal.classList.remove('hidden'); verifyModal.classList.add('flex');
+
+                    verifyTimeout = setTimeout(() => {
+                        verifyChecking.classList.add('hidden'); verifyChecking.classList.remove('flex');
+                        const currentBalance = getBalance();
+                        if (currentBalance >= pendingPackage.amount) {
+                            verifyPkgInfo.textContent = `${pendingPackage.name} • ${pendingPackage.price} (Sabit ${currentBalance} TL bakiye)`;
+                            verifyApproved.classList.remove('hidden'); verifyApproved.classList.add('flex');
+                        } else {
+                            verifyDenied.classList.remove('hidden'); verifyDenied.classList.add('flex');
+                        }
+                    }, 5000);
+                });
+            });
+
+            // Kar yağışı
+            const canvas = document.getElementById('snowCanvas'), ctx = canvas.getContext('2d'); let flakes = [];
+            function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            function initSnow() { resizeCanvas(); flakes = Array.from({ length: Math.min(Math.floor(window.innerWidth / 7), 140) }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.2 + 0.8, v: Math.random() * 1.1 + 0.4, d: (Math.random() - 0.5) * 0.5 })); }
+            function loop() { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = 'rgba(255,255,255,0.65)'; for (const f of flakes) { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); f.y += f.v; f.x += f.d; if (f.y > canvas.height) f.y = -6; if (f.x > canvas.width) f.x = 0; if (f.x < 0) f.x = canvas.width; } requestAnimationFrame(loop); }
+            window.addEventListener('resize', initSnow); initSnow(); loop();
         }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+        else initApp();
     </script>
 </body>
 </html>
